@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { drawLightcycle } from '../game/bikeRenderer';
+import { drawLightcycle } from '../../backend/bikeRenderer';
 
 /**
  * Interactive Live Preview Canvas for a Tron Lightcycle.
@@ -8,7 +8,7 @@ import { drawLightcycle } from '../game/bikeRenderer';
  */
 export default function BikePreviewCanvas({
   theme,
-  model = 'APEX',
+  model = 'HOVER_BIKE',
   width = 240,
   height = 110,
   isBoosting = false,

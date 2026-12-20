@@ -1,6 +1,6 @@
 import React from 'react';
 import { X, Sliders, Palette, Zap } from 'lucide-react';
-import { GRID_SIZES, BIKE_THEMES, BIKE_MODELS, TRAIL_LENGTH_OPTIONS, MAX_TRAIL_LENGTH } from '../game/constants';
+import { GRID_SIZES, BIKE_THEMES, BIKE_MODELS, TRAIL_LENGTH_OPTIONS, MAX_TRAIL_LENGTH } from '../../backend/constants';
 import BikePreviewCanvas from './BikePreviewCanvas';
 
 export default function GameSettingsModal({
@@ -135,12 +135,12 @@ export default function GameSettingsModal({
             <div className="setting-header-with-badge">
               <label className="setting-label"><Zap size={14} /> PLAYER 1 LIGHTCYCLE CHASSIS</label>
               <span className="current-chassis-badge glow-cyan">
-                {BIKE_MODELS[settings.p1Model || 'APEX']?.name || 'Apex Enforcer'}
+                {BIKE_MODELS[settings.p1Model || 'HOVER_BIKE']?.name || 'Hover Bike'}
               </span>
             </div>
             <div className="bike-models-grid">
               {Object.entries(BIKE_MODELS).map(([modelKey, modelVal]) => {
-                const isSelected = (settings.p1Model || 'APEX') === modelKey;
+                const isSelected = (settings.p1Model || 'HOVER_BIKE') === modelKey;
                 return (
                   <button
                     key={modelKey}
@@ -153,9 +153,9 @@ export default function GameSettingsModal({
                       <BikePreviewCanvas
                         theme={BIKE_THEMES[settings.p1ThemeKey] || BIKE_THEMES.AQUA}
                         model={modelKey}
-                        width={170}
-                        height={66}
-                        cycleScale={0.72}
+                        width={220}
+                        height={88}
+                        cycleScale={1.5}
                         showGrid={false}
                       />
                     </div>
@@ -196,12 +196,12 @@ export default function GameSettingsModal({
             <div className="setting-header-with-badge">
               <label className="setting-label"><Zap size={14} /> PLAYER 2 LIGHTCYCLE CHASSIS</label>
               <span className="current-chassis-badge glow-red">
-                {BIKE_MODELS[settings.p2Model || 'VALKYRIE']?.name || 'Valkyrie Interceptor'}
+                {BIKE_MODELS[settings.p2Model || 'WING_SHIP']?.name || 'Wing Ship'}
               </span>
             </div>
             <div className="bike-models-grid">
               {Object.entries(BIKE_MODELS).map(([modelKey, modelVal]) => {
-                const isSelected = (settings.p2Model || 'VALKYRIE') === modelKey;
+                const isSelected = (settings.p2Model || 'WING_SHIP') === modelKey;
                 return (
                   <button
                     key={modelKey}
@@ -214,9 +214,9 @@ export default function GameSettingsModal({
                       <BikePreviewCanvas
                         theme={BIKE_THEMES[settings.p2ThemeKey] || BIKE_THEMES.ORANGE}
                         model={modelKey}
-                        width={170}
-                        height={66}
-                        cycleScale={0.72}
+                        width={220}
+                        height={88}
+                        cycleScale={1.5}
                         showGrid={false}
                       />
                     </div>

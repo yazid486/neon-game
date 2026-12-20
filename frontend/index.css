@@ -20,7 +20,7 @@
   --tron-bg-card: rgba(18, 20, 25, 0.92);
   --tron-border: rgba(245, 197, 24, 0.34);
 
-  --font-cyber: 'Orbitron', -apple-system, sans-serif;
+  --font-cyber: 'Aquire', 'Orbitron', -apple-system, sans-serif;
   --font-tactical: 'Rajdhani', -apple-system, sans-serif;
   --font-mono: 'Share Tech Mono', monospace;
 }
@@ -858,7 +858,7 @@ input:checked + .slider:before {
 
 .bike-models-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 10px;
   margin-bottom: 12px;
 }
@@ -909,7 +909,7 @@ input:checked + .slider:before {
 
 .bike-card-preview {
   width: 100%;
-  height: 66px;
+  height: 88px;
   border-radius: 5px;
   overflow: hidden;
   background: #050916;

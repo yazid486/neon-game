@@ -9,7 +9,7 @@ import {
 import {
   BIKE_THEMES,
   BIKE_MODELS,
-} from '../game/constants';
+} from '../../backend/constants';
 import TronBackgroundCanvas from './TronBackgroundCanvas';
 
 export default function HomePage({
@@ -87,8 +87,8 @@ export default function HomePage({
     }
   }, []);
 
-  const p1ModelData = BIKE_MODELS[settings.p1Model || 'APEX'] || BIKE_MODELS.APEX;
-  const p2ModelData = BIKE_MODELS[settings.p2Model || 'VALKYRIE'] || BIKE_MODELS.VALKYRIE;
+  const p1ModelData = BIKE_MODELS[settings.p1Model || 'HOVER_BIKE'] || BIKE_MODELS.HOVER_BIKE;
+  const p2ModelData = BIKE_MODELS[settings.p2Model || 'WING_SHIP'] || BIKE_MODELS.WING_SHIP;
   const p1ThemeData = BIKE_THEMES[settings.p1ThemeKey] || BIKE_THEMES.AQUA;
   const p2ThemeData = BIKE_THEMES[settings.p2ThemeKey] || BIKE_THEMES.ORANGE;
 

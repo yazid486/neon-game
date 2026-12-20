@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { GameEngine } from './game/gameEngine';
+import { GameEngine } from '../backend/gameEngine';
 import TronCanvas from './components/TronCanvas';
 import HUD from './components/HUD';
 import RoundBanner from './components/RoundBanner';
 import GameSettingsModal from './components/GameSettingsModal';
 import HomePage from './components/HomePage';
-import { BIKE_THEMES, GRID_SIZES, MAX_TRAIL_LENGTH } from './game/constants';
+import { BIKE_THEMES, GRID_SIZES, MAX_TRAIL_LENGTH } from '../backend/constants';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState('HOME'); // 'HOME' | 'GAME'
@@ -18,8 +18,8 @@ export default function App() {
     maxRounds: 3,
     p1ThemeKey: 'AQUA',
     p2ThemeKey: 'ORANGE',
-    p1Model: 'APEX',
-    p2Model: 'VALKYRIE',
+    p1Model: 'HOVER_BIKE',
+    p2Model: 'WING_SHIP',
     trailLength: MAX_TRAIL_LENGTH,
   });
 
@@ -40,8 +40,8 @@ export default function App() {
       maxRounds: settings.maxRounds,
       p1Theme: BIKE_THEMES[settings.p1ThemeKey] || BIKE_THEMES.AQUA,
       p2Theme: BIKE_THEMES[settings.p2ThemeKey] || BIKE_THEMES.ORANGE,
-      p1Model: settings.p1Model || 'APEX',
-      p2Model: settings.p2Model || 'VALKYRIE',
+      p1Model: settings.p1Model || 'HOVER_BIKE',
+      p2Model: settings.p2Model || 'WING_SHIP',
       maxTrailLength: settings.trailLength || MAX_TRAIL_LENGTH,
       onStateChange: (state) => setGameState(state),
       onScoresChange: (newScores) => setScores({ ...newScores }),
@@ -61,8 +61,8 @@ export default function App() {
         maxRounds: settings.maxRounds,
         p1Theme: BIKE_THEMES[settings.p1ThemeKey] || BIKE_THEMES.AQUA,
         p2Theme: BIKE_THEMES[settings.p2ThemeKey] || BIKE_THEMES.ORANGE,
-        p1Model: settings.p1Model || 'APEX',
-        p2Model: settings.p2Model || 'VALKYRIE',
+        p1Model: settings.p1Model || 'HOVER_BIKE',
+        p2Model: settings.p2Model || 'WING_SHIP',
         maxTrailLength: settings.trailLength || MAX_TRAIL_LENGTH,
       });
     }
