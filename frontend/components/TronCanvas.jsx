@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
-import { DIRECTIONS } from '../game/constants';
-import { drawLightcycle } from '../game/bikeRenderer';
+import { DIRECTIONS } from '../../backend/constants';
+import { drawLightcycle } from '../../backend/bikeRenderer';
 
 export default function TronCanvas({ engine, crtScanlines = true }) {
   const canvasRef = useRef(null);
@@ -266,8 +266,8 @@ export default function TronCanvas({ engine, crtScanlines = true }) {
         const by = bike.renderY * cellH + cellH * 0.5;
         const dirAngle = DIRECTIONS[bike.dir]?.angle || 0;
 
-        const cycleLength = Math.max(cellW * 2.8, 30);
-        const cycleWidth = Math.max(cellH * 1.35, 14);
+        const cycleLength = Math.max(cellW * 5.2, 56);
+        const cycleWidth = Math.max(cellH * 2.6, 28);
 
         drawLightcycle(
           ctx,
@@ -276,7 +276,7 @@ export default function TronCanvas({ engine, crtScanlines = true }) {
             y: by,
             angle: dirAngle,
             theme: bike.theme,
-            model: bike.model || 'APEX',
+            model: bike.model || 'HOVER_BIKE',
             isBoosting: bike.isBoosting,
             shield: bike.shield,
           },

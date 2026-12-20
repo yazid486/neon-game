@@ -28,8 +28,8 @@ export class GameEngine {
 
     this.p1Theme = options.p1Theme || BIKE_THEMES.AQUA;
     this.p2Theme = options.p2Theme || BIKE_THEMES.ORANGE;
-    this.p1Model = options.p1Model || 'APEX';
-    this.p2Model = options.p2Model || 'VALKYRIE';
+    this.p1Model = options.p1Model || 'HOVER_BIKE';
+    this.p2Model = options.p2Model || 'WING_SHIP';
 
     this.initRound();
   }
@@ -111,7 +111,7 @@ export class GameEngine {
         nextDir: 'RIGHT',
         queuedDir: null,
         theme: this.p1Theme,
-        model: this.p1Model || 'APEX',
+        model: this.p1Model || 'HOVER_BIKE',
         alive: true,
         trail: [{ x: p1StartX, y: p1StartY, time: performance.now() }],
         boostEnergy: 100,
@@ -132,7 +132,7 @@ export class GameEngine {
         nextDir: 'LEFT',
         queuedDir: null,
         theme: this.p2Theme,
-        model: this.p2Model || 'VALKYRIE',
+        model: this.p2Model || 'WING_SHIP',
         alive: true,
         trail: [{ x: p2StartX, y: p2StartY, time: performance.now() }],
         boostEnergy: 100,
